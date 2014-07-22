@@ -1,0 +1,1 @@
+404 Easter Egg API opened and maintained by [darkryder](https://github.com/darkryder)
