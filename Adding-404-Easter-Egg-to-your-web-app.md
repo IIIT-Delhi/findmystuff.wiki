@@ -12,6 +12,7 @@
 5. You could also simply issue a Get request to the URL http://PortalURL/LnF404/site_id/token/
 6. Your web app will receive a JSON response
 7. Render your custom 404 Error page using this JSON data
+8. Add your site to the list at the end :)
 
 ## JSON response
 The JSON response will have the following fields: <br />
@@ -99,3 +100,6 @@ def handle404_LnF(request):
 	else:
 		raise Exception	#TO-DO
 ```
+
+###Webapps which use this.
+1. [Community Work Portal - IIITD](http://cw.iiitd.edu.in:8089/invalid/url)
