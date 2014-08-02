@@ -14,6 +14,7 @@
 7. Render your custom 404 Error page using this JSON data
 8. Add your site to the list at the end :)
 
+**NOTE: ** Add the correct IP, as it will be authenticated with the originating address from the request. If you are behind an NAT, give its global IP.
 ## JSON response
 The JSON response will have the following fields: <br />
 1.  **success** -> either a 'true' / 'false'. 'false' is sent if the portal fails to authenticate your token and site_id.<br />
