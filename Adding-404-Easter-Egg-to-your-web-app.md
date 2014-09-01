@@ -8,7 +8,7 @@
 1. Login to the lost-n-found portal of your and register your website there, adding the necessary details.
 2. A unique Site-ID and token will be generated. You could refresh the token, in case it gets leaked.
 3. Configure your app to let you handle the 404 Error.
-4. Make a GET or POST request with **token** and **id** parameters to the URL http://PortalURL/LnF404/.
+4. Make a GET or POST request with **token** and **id** parameters to the URL http://PortalURL/LnF404/. You could also send a **quantity** parameter to get the required number of latest lost items. In fact you should send a **quantity** parameter, otherwise you will end up receiving ~20 objects in the response.
 5. You could also simply issue a Get request to the URL http://PortalURL/LnF404/site_id/token/
 6. Your web app will receive a JSON response
 7. Render your custom 404 Error page using this JSON data
@@ -79,9 +79,10 @@ def handle404_LnF(request):
 	url 	= settings.LnF404_url
 	site_id	= settings.LnF404_SiteID
 	token 	= settings.LnF404_token
+	quantity= 10				# set it according to your wish
 
 	data 	= urlencode({
-		'id': site_id, 'token': token
+		'id': site_id, 'token': token, 'quantity': quantity
 		})
 	request	= urlopen(url, data)
 	resp	= json.loads(request.read())
