@@ -9,7 +9,7 @@
 2. A unique Site-ID and token will be generated. You could refresh the token, in case it gets leaked.
 3. Configure your app to let you handle the 404 Error.
 4. Make a GET or POST request with **token** and **id** parameters to the URL http://PortalURL/LnF404/. You could also send a **quantity** parameter to get the required number of latest lost items. In fact you should send a **quantity** parameter, otherwise you will end up receiving ~20 objects in the response.
-5. You could also simply issue a Get request to the URL http://PortalURL/LnF404/site_id/token/
+5. You could also simply issue a GET request to the URL `http://PortalURL/LnF404/site_id/token/(optional number of items)`
 6. Your web app will receive a JSON response
 7. Render your custom 404 Error page using this JSON data
 8. Add your site to the list at the end :)
@@ -25,15 +25,19 @@ The JSON response will have the following fields: <br />
    * **location**<br />
    * **info**<br />
    * **email**<br />
+   * **image**<br />
+   * **image_url** <br />
 
 ## Sample response
 ```
 "{
   u'0':  {
-    u'info':  u'Some info',
+     u'info':  u'Some info',
      u'location':  u'Hostel',
      u'item-name':  u'Laptop',
-     u'email':  u'a@b.com'
+     u'email':  u'a@b.com',
+     u'image': true,
+     u'image_url': 'some_url_to_image',
   },
    u'success':  u'true',
    u'quantity':  1
