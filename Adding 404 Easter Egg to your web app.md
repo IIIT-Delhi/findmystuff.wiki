@@ -5,7 +5,7 @@
 ***
 
 ## Steps
-1. Login to the lost-n-found portal of your and register your website there, adding the necessary details.
+1. Login to the lost-n-found portal of your organisation and register your website there, adding the necessary details.
 2. A unique Site-ID and token will be generated. You could refresh the token, in case it gets leaked.
 3. Configure your app to let you handle the 404 Error.
 4. Make a GET or POST request with **token** and **id** parameters to the URL http://PortalURL/LnF404/. You could also send a **quantity** parameter to get the required number of latest lost items. In fact you should send a **quantity** parameter, otherwise you will end up receiving ~20 objects in the response.
